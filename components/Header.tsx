@@ -39,11 +39,11 @@ export default function Header() {
               </a>
             ))}
             <a
-              href="tel:+15551234567"
+              href="tel:+15193757814"
               className="flex items-center gap-3 bg-charcoal hover:bg-bronze text-linen px-6 py-3 rounded-none font-sans text-xs uppercase tracking-widest transition-colors"
             >
               <Phone size={14} />
-              <span>(555) 123-4567</span>
+              <span>(519) 375-7814</span>
             </a>
           </nav>
 
@@ -74,11 +74,11 @@ export default function Header() {
               </a>
             ))}
             <a
-              href="tel:+15551234567"
+              href="tel:+15193757814"
               className="flex items-center justify-center gap-3 bg-charcoal hover:bg-bronze text-linen px-4 py-4 rounded-none font-sans text-xs uppercase tracking-widest mt-6 transition-colors"
             >
               <Phone size={14} />
-              <span>Call Now: (555) 123-4567</span>
+              <span>Call Now: (519) 375-7814</span>
             </a>
           </div>
         </div>
