@@ -19,13 +19,13 @@ export default function Contact() {
             </div>
 
             <div className="space-y-8 pt-8 border-t border-linen/10">
-              <a href="tel:+15551234567" className="flex items-start gap-6 group">
+              <a href="tel:+15193757814" className="flex items-start gap-6 group">
                 <div className="p-4 border border-linen/20 rounded-none group-hover:border-bronze transition-colors">
                   <Phone className="w-5 h-5 text-bronze" strokeWidth={1.5} />
                 </div>
                 <div className="pt-1">
                   <p className="text-xs text-stone uppercase tracking-[0.2em] mb-2">Call Us</p>
-                  <p className="text-xl font-serif text-linen group-hover:text-bronze transition-colors">(555) 123-4567</p>
+                  <p className="text-xl font-serif text-linen group-hover:text-bronze transition-colors">(519) 375-7814</p>
                 </div>
               </a>
 
@@ -85,7 +85,7 @@ export default function Contact() {
                     id="phone" 
                     name="phone"
                     className="w-full bg-transparent border-0 border-b border-charcoal/20 px-0 py-3 focus:ring-0 focus:border-bronze outline-none transition-colors font-serif text-lg"
-                    placeholder="(555) 123-4567"
+                    placeholder="(519) 375-7814"
                   />
                 </div>
               </div>
