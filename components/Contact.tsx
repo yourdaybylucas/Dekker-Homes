@@ -29,13 +29,13 @@ export default function Contact() {
                 </div>
               </a>
 
-              <a href="mailto:nathan@dekkerhomes.com" className="flex items-start gap-6 group">
+              <a href="mailto:dekkerhomes@gmail.com" className="flex items-start gap-6 group">
                 <div className="p-4 border border-linen/20 rounded-none group-hover:border-bronze transition-colors">
                   <Mail className="w-5 h-5 text-bronze" strokeWidth={1.5} />
                 </div>
                 <div className="pt-1">
                   <p className="text-xs text-stone uppercase tracking-[0.2em] mb-2">Email</p>
-                  <p className="text-lg font-serif text-linen group-hover:text-bronze transition-colors">nathan@dekkerhomes.com</p>
+                  <p className="text-lg font-serif text-linen group-hover:text-bronze transition-colors">dekkerhomes@gmail.com</p>
                 </div>
               </a>
 
@@ -64,13 +64,16 @@ export default function Contact() {
           {/* Contact Form */}
           <div className="bg-linen p-10 md:p-16 text-charcoal rounded-none">
             <h3 className="text-3xl font-serif font-light mb-10">Request a Quote</h3>
-            <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
+            {/* Formspree form action updated here */}
+            <form className="space-y-8" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 <div>
                   <label htmlFor="name" className="block text-xs font-sans tracking-[0.1em] uppercase text-stone mb-2">Full Name</label>
                   <input 
                     type="text" 
                     id="name" 
+                    name="name"
+                    required
                     className="w-full bg-transparent border-0 border-b border-charcoal/20 px-0 py-3 focus:ring-0 focus:border-bronze outline-none transition-colors font-serif text-lg"
                     placeholder="John Doe"
                   />
@@ -80,6 +83,7 @@ export default function Contact() {
                   <input 
                     type="tel" 
                     id="phone" 
+                    name="phone"
                     className="w-full bg-transparent border-0 border-b border-charcoal/20 px-0 py-3 focus:ring-0 focus:border-bronze outline-none transition-colors font-serif text-lg"
                     placeholder="(555) 123-4567"
                   />
@@ -91,6 +95,8 @@ export default function Contact() {
                 <input 
                   type="email" 
                   id="email" 
+                  name="email"
+                  required
                   className="w-full bg-transparent border-0 border-b border-charcoal/20 px-0 py-3 focus:ring-0 focus:border-bronze outline-none transition-colors font-serif text-lg"
                   placeholder="john@example.com"
                 />
@@ -101,6 +107,7 @@ export default function Contact() {
                 <input 
                   type="text" 
                   id="location" 
+                  name="location"
                   className="w-full bg-transparent border-0 border-b border-charcoal/20 px-0 py-3 focus:ring-0 focus:border-bronze outline-none transition-colors font-serif text-lg"
                   placeholder="e.g., Wiarton, Sauble Beach"
                 />
@@ -110,6 +117,8 @@ export default function Contact() {
                 <label htmlFor="description" className="block text-xs font-sans tracking-[0.1em] uppercase text-stone mb-2">Project Details</label>
                 <textarea 
                   id="description" 
+                  name="description"
+                  required
                   rows={4}
                   className="w-full bg-transparent border-0 border-b border-charcoal/20 px-0 py-3 focus:ring-0 focus:border-bronze outline-none transition-colors font-serif text-lg resize-none"
                   placeholder="Tell us about your vision..."
