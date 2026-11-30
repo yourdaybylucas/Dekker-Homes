@@ -46,7 +46,16 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col justify-between gap-2 border-t border-white/10 pt-6 text-sm md:mt-16 md:flex-row md:gap-4 md:pt-8">
           <p>&copy; {new Date().getFullYear()} Dekker Homes and Renovations Inc. All rights reserved.</p>
-          <p>Fully licensed &amp; insured</p>
+          <p>
+            Fully licensed &amp; insured
+            {/* The hero map is built from OpenStreetMap data; its licence (ODbL) asks for this credit somewhere on the site. */}
+            <span className="block text-xs text-muted-dark/60 md:mt-1">
+              Map data ©{' '}
+              <a href="https://www.openstreetmap.org/copyright" className="underline hover:text-white">
+                OpenStreetMap contributors
+              </a>
+            </span>
+          </p>
         </div>
       </div>
     </footer>

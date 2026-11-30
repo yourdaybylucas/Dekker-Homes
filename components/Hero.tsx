@@ -56,7 +56,6 @@ export default function Hero() {
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-lake to-transparent" />
       </div>
 
-      <p className="absolute bottom-2 right-3 text-[11px] text-muted/80">Map data © OpenStreetMap contributors</p>
     </section>
   );
 }
