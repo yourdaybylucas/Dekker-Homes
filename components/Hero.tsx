@@ -37,12 +37,6 @@ export default function Hero() {
               Get a quote
             </a>
           </div>
-          <p className="mt-5 flex items-center gap-3 text-[0.95rem] text-muted sm:mt-8 sm:text-base">
-            <svg width="34" height="2" aria-hidden="true" className="shrink-0">
-              <line x1="0" y1="1" x2="34" y2="1" stroke="#3b5aa5" strokeWidth="2" strokeDasharray="5 5" opacity="0.7" />
-            </svg>
-            Working within about 40 minutes of Wiarton
-          </p>
         </div>
       </div>
 
