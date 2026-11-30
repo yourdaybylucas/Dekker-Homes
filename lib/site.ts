@@ -1,6 +1,9 @@
 // Business details used across the site. Update here once and it changes everywhere.
 export const site = {
   name: 'Dekker Homes & Renovations Inc.',
+  url: 'https://dekkerhomes.com',
+  description:
+    'Second-generation carpenter Nathan Dekker builds additions, renovations and custom carpentry in Wiarton, Owen Sound, Sauble Beach and across Grey and Bruce Counties.',
   owner: 'Nathan Dekker',
   phoneDisplay: '(519) 375-7814',
   phoneHref: 'tel:+15193757814',
