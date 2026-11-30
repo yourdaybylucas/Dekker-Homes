@@ -19,21 +19,21 @@ export default function Testimonials() {
   const single = testimonials.length === 1;
 
   return (
-    <section className="bg-dekker-950 py-20 text-white md:py-28">
+    <section className="bg-dekker-950 py-14 text-white md:py-28">
       <div className={`mx-auto px-4 sm:px-6 lg:px-8 ${single ? 'max-w-4xl' : 'max-w-7xl'}`}>
         <SectionHeading title="What clients say" tone="dark" />
 
-        <div className={single ? 'mt-10' : 'mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-3'}>
+        <div className={single ? 'mt-6 sm:mt-10' : 'mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-3'}>
           {testimonials.map((t) => (
             <figure key={t.author + t.location} className={single ? '' : 'border-t border-white/15 pt-6'}>
               <blockquote
                 className={`font-serif italic leading-relaxed text-white/90 ${
-                  single ? 'text-2xl md:text-[1.75rem] md:leading-relaxed' : 'text-xl'
+                  single ? 'text-xl sm:text-2xl md:text-[1.75rem] md:leading-relaxed' : 'text-xl'
                 }`}
               >
                 &ldquo;{t.text}&rdquo;
               </blockquote>
-              <figcaption className={`text-muted-dark ${single ? 'mt-8 text-lg' : 'mt-5'}`}>
+              <figcaption className={`text-muted-dark ${single ? 'mt-6 sm:mt-8 sm:text-lg' : 'mt-5'}`}>
                 <span className="font-semibold text-white">{t.author}</span>, {t.location}
                 {t.source && <span className="block text-base">{t.source}</span>}
               </figcaption>

@@ -27,29 +27,29 @@ function Tile({ photo, caption, sizes }: { photo: Photo; caption: string; sizes:
         sizes={sizes}
         className="aspect-square w-full rounded-[3px] object-cover"
       />
-      <figcaption className="mt-2 text-muted">{caption}</figcaption>
+      <figcaption className="mt-1.5 text-sm text-muted sm:mt-2 sm:text-base">{caption}</figcaption>
     </figure>
   );
 }
 
 export default function Portfolio() {
   return (
-    <section id="portfolio" className="bg-white py-20 md:py-28">
+    <section id="portfolio" className="bg-white py-14 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading title="Recent work" intro="A few recent projects from around Grey and Bruce Counties." />
 
-        <div className="mt-12 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-4">
+        <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-4 sm:mt-12 sm:gap-y-6 md:grid-cols-3 md:gap-x-4">
           {gallery.map((g) => (
             <Tile key={g.photo.src} {...g} sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 50vw" />
           ))}
         </div>
 
-        <div className="mt-16 border-t border-ink/10 pt-10">
-          <h3 className="text-2xl font-bold text-ink">Balcony rebuild</h3>
-          <p className="mt-2 max-w-2xl text-lg leading-relaxed text-muted">
+        <div className="mt-10 border-t border-ink/10 pt-8 sm:mt-16 sm:pt-10">
+          <h3 className="text-xl font-bold text-ink sm:text-2xl">Balcony rebuild</h3>
+          <p className="mt-1 max-w-2xl leading-relaxed text-muted sm:mt-2 sm:text-lg">
             The old balcony came off and a new one went up in its place, on heavy timber brackets.
           </p>
-          <div className="mt-6 grid max-w-4xl grid-cols-2 gap-x-3 md:gap-x-4">
+          <div className="mt-4 grid max-w-4xl grid-cols-2 gap-x-3 sm:mt-6 md:gap-x-4">
             {beforeAfter.map((g) => (
               <figure key={g.photo.src}>
                 <Image
@@ -60,7 +60,7 @@ export default function Portfolio() {
                   sizes="(min-width: 1024px) 440px, 50vw"
                   className="aspect-[4/3] w-full rounded-[3px] object-cover"
                 />
-                <figcaption className="mt-2 text-muted">{g.caption}</figcaption>
+                <figcaption className="mt-1.5 text-sm text-muted sm:mt-2 sm:text-base">{g.caption}</figcaption>
               </figure>
             ))}
           </div>

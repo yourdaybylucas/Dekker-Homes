@@ -12,13 +12,13 @@ const services = [
   {
     title: 'Custom carpentry',
     description:
-      'Staircases, fireplace mantels, built-in cabinetry and trim. Detailed finish work, built by hand to suit the house.',
+      'Staircases, mantels, built-ins and trim, built by hand to suit the house.',
     photo: photos.balconyBrackets,
   },
   {
     title: 'Home & cottage renovations',
     description:
-      'Kitchens, bathrooms and full interior renovations that keep the character of the place. Nathan brings in trusted local trades when a job needs them.',
+      'Kitchens, bathrooms and full interiors that keep the character of the place, with trusted local trades when a job needs them.',
     photo: photos.kitchenBlue,
   },
   {
@@ -32,26 +32,28 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="bg-paper py-20 md:py-28">
+    <section id="services" className="bg-paper py-14 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title="Services"
-          intro="From structural additions to custom finish carpentry, along with smaller jobs around the house."
+          intro="From additions and custom carpentry to smaller jobs around the house."
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-y-12 lg:grid-cols-4">
           {services.map((s) => (
-            <article key={s.title}>
+            <article key={s.title} className="flex items-start gap-4 sm:block">
               <Image
                 src={s.photo.src}
                 alt={s.photo.alt}
                 width={s.photo.width}
                 height={s.photo.height}
-                sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
-                className={`aspect-[4/3] w-full rounded-[3px] object-cover ${s.position ?? ''}`}
+                sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 112px"
+                className={`aspect-square w-24 shrink-0 rounded-[3px] object-cover sm:aspect-[4/3] sm:w-full ${s.position ?? ''}`}
               />
-              <h3 className="mt-5 text-2xl font-bold text-ink">{s.title}</h3>
-              <p className="mt-2 text-lg leading-relaxed text-muted">{s.description}</p>
+              <div>
+                <h3 className="text-xl font-bold leading-tight text-ink sm:mt-5 sm:text-2xl">{s.title}</h3>
+                <p className="mt-1 leading-relaxed text-muted sm:mt-2 sm:text-lg">{s.description}</p>
+              </div>
             </article>
           ))}
         </div>

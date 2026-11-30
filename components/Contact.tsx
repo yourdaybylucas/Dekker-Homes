@@ -41,7 +41,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="bg-white py-24 md:py-32">
+    <section id="contact" className="bg-white py-14 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-16 px-4 sm:px-6 lg:grid-cols-12 lg:gap-20 lg:px-8">
         <div className={showForm ? 'lg:col-span-5' : 'lg:col-span-12'}>
           <SectionHeading
@@ -53,7 +53,7 @@ export default function Contact() {
             }
           />
 
-          <ul className={showForm ? 'mt-12 space-y-6' : 'mt-12 grid max-w-4xl gap-6 sm:grid-cols-2'}>
+          <ul className={showForm ? 'mt-12 space-y-6' : 'mt-8 grid max-w-4xl gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-6'}>
             {details.map(({ icon: Icon, label: l, value, href }) => {
               const body = (
                 <>

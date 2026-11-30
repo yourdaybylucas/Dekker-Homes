@@ -34,9 +34,12 @@ const labels: Label[] = [
 export default function PeninsulaMap({
   className,
   preserveAspectRatio = 'xMidYMid meet',
+  viewBox = `0 0 ${MAP_W} ${MAP_H}`,
 }: {
   className?: string;
   preserveAspectRatio?: string;
+  /** Crop the map, e.g. to just the area around Wiarton on small screens. */
+  viewBox?: string;
 }) {
   const [wx, wy] = towns.Wiarton;
   const bobScale = 0.15; // plumb bob artwork is 140 x 333
@@ -45,7 +48,7 @@ export default function PeninsulaMap({
 
   return (
     <svg
-      viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+      viewBox={viewBox}
       preserveAspectRatio={preserveAspectRatio}
       className={className}
       role="img"
