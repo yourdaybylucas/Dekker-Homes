@@ -30,6 +30,9 @@ export default function Contact() {
     }
   }
 
+  // The form stays hidden until a Formspree ID is set in lib/site.ts.
+  const showForm = Boolean(site.formspreeId);
+
   const details = [
     { icon: Phone, label: 'Phone', value: site.phoneDisplay, href: site.phoneHref },
     { icon: Mail, label: 'Email', value: site.email, href: `mailto:${site.email}` },
@@ -40,13 +43,17 @@ export default function Contact() {
   return (
     <section id="contact" className="bg-white py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-16 px-4 sm:px-6 lg:grid-cols-12 lg:gap-20 lg:px-8">
-        <div className="lg:col-span-5">
+        <div className={showForm ? 'lg:col-span-5' : 'lg:col-span-12'}>
           <SectionHeading
             title="Get in touch"
-            intro="The quickest way to reach Nathan is by phone. You can also send the form and he'll get back to you."
+            intro={
+              showForm
+                ? "The quickest way to reach Nathan is by phone. You can also send the form and he'll get back to you."
+                : 'For a quote or a question about your project, call or email Nathan directly.'
+            }
           />
 
-          <ul className="mt-12 space-y-6">
+          <ul className={showForm ? 'mt-12 space-y-6' : 'mt-12 grid max-w-4xl gap-6 sm:grid-cols-2'}>
             {details.map(({ icon: Icon, label: l, value, href }) => {
               const body = (
                 <>
@@ -74,6 +81,7 @@ export default function Contact() {
           </ul>
         </div>
 
+        {showForm && (
         <div className="lg:col-span-7">
           <div className="rounded-[3px] bg-paper p-6 sm:p-8 md:p-10">
             <h3 className="text-3xl font-bold text-ink">Request a quote</h3>
@@ -137,6 +145,7 @@ export default function Contact() {
             )}
           </div>
         </div>
+        )}
       </div>
     </section>
   );
