@@ -1,130 +1,141 @@
 "use client";
 
+import { useState, type FormEvent } from 'react';
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { SectionHeading } from '@/components/ui/Brand';
+import { site } from '@/lib/site';
+
+const field =
+  'w-full rounded-[3px] border border-ink/15 bg-white px-4 py-3 text-lg text-ink placeholder:text-muted/60 outline-none transition focus:border-dekker-600 focus:ring-2 focus:ring-dekker-600/20';
+const label = 'mb-1.5 block font-semibold text-ink';
+
+type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 export default function Contact() {
+  const [status, setStatus] = useState<Status>('idle');
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!site.formspreeId) return setStatus('error');
+    setStatus('sending');
+    try {
+      const res = await fetch(`https://formspree.io/f/${site.formspreeId}`, {
+        method: 'POST',
+        body: new FormData(e.currentTarget),
+        headers: { Accept: 'application/json' },
+      });
+      setStatus(res.ok ? 'sent' : 'error');
+    } catch {
+      setStatus('error');
+    }
+  }
+
+  const details = [
+    { icon: Phone, label: 'Phone', value: site.phoneDisplay, href: site.phoneHref },
+    { icon: Mail, label: 'Email', value: site.email, href: `mailto:${site.email}` },
+    { icon: MapPin, label: 'Service area', value: site.serviceAreaSummary },
+    { icon: Clock, label: 'Hours', value: site.hours },
+  ];
+
   return (
-    <section id="contact" className="py-32 bg-charcoal text-linen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
-          
-          {/* Contact Info */}
-          <div className="space-y-12">
-            <div>
-              <h2 className="text-sm font-sans tracking-[0.2em] uppercase text-bronze mb-4">Inquiries</h2>
-              <h3 className="text-4xl md:text-5xl font-serif font-light text-linen mb-8">Let's discuss your vision.</h3>
-              <p className="text-stone font-light leading-relaxed text-lg">
-                We prefer to speak directly with our clients. Give us a call to discuss your project, or fill out the form and we'll get back to you promptly.
-              </p>
-            </div>
+    <section id="contact" className="bg-white py-24 md:py-32">
+      <div className="mx-auto grid max-w-7xl gap-16 px-4 sm:px-6 lg:grid-cols-12 lg:gap-20 lg:px-8">
+        <div className="lg:col-span-5">
+          <SectionHeading
+            title="Get in touch"
+            intro="The quickest way to reach Nathan is by phone. You can also send the form and he'll get back to you."
+          />
 
-            <div className="space-y-8 pt-8 border-t border-linen/10">
-              <a href="tel:+15551234567" className="flex items-start gap-6 group">
-                <div className="p-4 border border-linen/20 rounded-none group-hover:border-bronze transition-colors">
-                  <Phone className="w-5 h-5 text-bronze" strokeWidth={1.5} />
-                </div>
-                <div className="pt-1">
-                  <p className="text-xs text-stone uppercase tracking-[0.2em] mb-2">Call Us</p>
-                  <p className="text-xl font-serif text-linen group-hover:text-bronze transition-colors">(555) 123-4567</p>
-                </div>
-              </a>
+          <ul className="mt-12 space-y-6">
+            {details.map(({ icon: Icon, label: l, value, href }) => {
+              const body = (
+                <>
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[3px] bg-dekker-50 text-dekker-600 transition-colors group-hover:bg-dekker-600 group-hover:text-white">
+                    <Icon size={20} strokeWidth={2} />
+                  </span>
+                  <span>
+                    <span className="block text-sm text-muted">{l}</span>
+                    <span className="mt-0.5 block text-xl font-semibold text-ink">{value}</span>
+                  </span>
+                </>
+              );
+              return (
+                <li key={l}>
+                  {href ? (
+                    <a href={href} className="group flex items-center gap-5">
+                      {body}
+                    </a>
+                  ) : (
+                    <div className="flex items-center gap-5">{body}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
 
-              <a href="mailto:nathan@dekkerhomes.com" className="flex items-start gap-6 group">
-                <div className="p-4 border border-linen/20 rounded-none group-hover:border-bronze transition-colors">
-                  <Mail className="w-5 h-5 text-bronze" strokeWidth={1.5} />
-                </div>
-                <div className="pt-1">
-                  <p className="text-xs text-stone uppercase tracking-[0.2em] mb-2">Email</p>
-                  <p className="text-lg font-serif text-linen group-hover:text-bronze transition-colors">nathan@dekkerhomes.com</p>
-                </div>
-              </a>
-
-              <div className="flex items-start gap-6">
-                <div className="p-4 border border-linen/20 rounded-none">
-                  <MapPin className="w-5 h-5 text-bronze" strokeWidth={1.5} />
-                </div>
-                <div className="pt-1">
-                  <p className="text-xs text-stone uppercase tracking-[0.2em] mb-2">Service Area</p>
-                  <p className="text-lg font-serif text-linen">Wiarton, Grey & Bruce Counties</p>
-                </div>
+        <div className="lg:col-span-7">
+          <div className="rounded-[3px] bg-paper p-6 sm:p-8 md:p-10">
+            <h3 className="text-3xl font-bold text-ink">Request a quote</h3>
+            {status === 'sent' ? (
+              <div role="status" className="mt-6 text-lg leading-relaxed text-muted">
+                <p className="font-semibold text-ink">Thanks, your message is on its way.</p>
+                <p className="mt-2">
+                  Nathan will get back to you soon. If it&apos;s urgent, call{' '}
+                  <a href={site.phoneHref} className="font-semibold text-dekker-600 underline">{site.phoneDisplay}</a>.
+                </p>
               </div>
-
-              <div className="flex items-start gap-6">
-                <div className="p-4 border border-linen/20 rounded-none">
-                  <Clock className="w-5 h-5 text-bronze" strokeWidth={1.5} />
-                </div>
-                <div className="pt-1">
-                  <p className="text-xs text-stone uppercase tracking-[0.2em] mb-2">Hours</p>
-                  <p className="text-lg font-serif text-linen">Mon - Fri: 7:00 AM - 5:00 PM</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Contact Form */}
-          <div className="bg-linen p-10 md:p-16 text-charcoal rounded-none">
-            <h3 className="text-3xl font-serif font-light mb-10">Request a Quote</h3>
-            <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                <div>
-                  <label htmlFor="name" className="block text-xs font-sans tracking-[0.1em] uppercase text-stone mb-2">Full Name</label>
-                  <input 
-                    type="text" 
-                    id="name" 
-                    className="w-full bg-transparent border-0 border-b border-charcoal/20 px-0 py-3 focus:ring-0 focus:border-bronze outline-none transition-colors font-serif text-lg"
-                    placeholder="John Doe"
-                  />
+            ) : (
+              <form className="mt-8 space-y-6" onSubmit={onSubmit}>
+                <input type="hidden" name="_subject" value="New quote request from the website" />
+                {/* Spam trap: hidden from people, bots fill it in and Formspree drops the message */}
+                <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" />
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="name" className={label}>Full name</label>
+                    <input id="name" name="name" type="text" required autoComplete="name" className={field} placeholder="John Doe" />
+                  </div>
+                  <div>
+                    <label htmlFor="phone" className={label}>Phone</label>
+                    <input id="phone" name="phone" type="tel" autoComplete="tel" className={field} placeholder="(519) 555-0123" />
+                  </div>
                 </div>
                 <div>
-                  <label htmlFor="phone" className="block text-xs font-sans tracking-[0.1em] uppercase text-stone mb-2">Phone</label>
-                  <input 
-                    type="tel" 
-                    id="phone" 
-                    className="w-full bg-transparent border-0 border-b border-charcoal/20 px-0 py-3 focus:ring-0 focus:border-bronze outline-none transition-colors font-serif text-lg"
-                    placeholder="(555) 123-4567"
+                  <label htmlFor="email" className={label}>Email</label>
+                  <input id="email" name="email" type="email" required autoComplete="email" className={field} placeholder="john@example.com" />
+                </div>
+                <div>
+                  <label htmlFor="location" className={label}>Project location</label>
+                  <input id="location" name="location" type="text" className={field} placeholder="e.g., Wiarton, Sauble Beach" />
+                </div>
+                <div>
+                  <label htmlFor="description" className={label}>Project details</label>
+                  <textarea
+                    id="description"
+                    name="description"
+                    required
+                    rows={5}
+                    className={`${field} resize-none`}
+                    placeholder="What are you looking to get done?"
                   />
                 </div>
-              </div>
-              
-              <div>
-                <label htmlFor="email" className="block text-xs font-sans tracking-[0.1em] uppercase text-stone mb-2">Email Address</label>
-                <input 
-                  type="email" 
-                  id="email" 
-                  className="w-full bg-transparent border-0 border-b border-charcoal/20 px-0 py-3 focus:ring-0 focus:border-bronze outline-none transition-colors font-serif text-lg"
-                  placeholder="john@example.com"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="location" className="block text-xs font-sans tracking-[0.1em] uppercase text-stone mb-2">Project Location</label>
-                <input 
-                  type="text" 
-                  id="location" 
-                  className="w-full bg-transparent border-0 border-b border-charcoal/20 px-0 py-3 focus:ring-0 focus:border-bronze outline-none transition-colors font-serif text-lg"
-                  placeholder="e.g., Wiarton, Sauble Beach"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="description" className="block text-xs font-sans tracking-[0.1em] uppercase text-stone mb-2">Project Details</label>
-                <textarea 
-                  id="description" 
-                  rows={4}
-                  className="w-full bg-transparent border-0 border-b border-charcoal/20 px-0 py-3 focus:ring-0 focus:border-bronze outline-none transition-colors font-serif text-lg resize-none"
-                  placeholder="Tell us about your vision..."
-                ></textarea>
-              </div>
-
-              <button 
-                type="submit"
-                className="w-full bg-charcoal hover:bg-bronze text-linen font-sans text-xs tracking-[0.2em] uppercase py-5 px-8 rounded-none transition-colors mt-4"
-              >
-                Send Inquiry
-              </button>
-            </form>
+                {status === 'error' && (
+                  <p role="alert" className="rounded-[3px] border border-red-700/30 bg-red-50 px-4 py-3 text-ink">
+                    Sorry, the message didn&apos;t go through. Please call Nathan at{' '}
+                    <a href={site.phoneHref} className="font-semibold underline">{site.phoneDisplay}</a> or email{' '}
+                    <a href={`mailto:${site.email}`} className="font-semibold underline">{site.email}</a>.
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  disabled={status === 'sending'}
+                  className="btn w-full bg-dekker-600 text-white hover:bg-dekker-800 disabled:opacity-60"
+                >
+                  {status === 'sending' ? 'Sending…' : 'Send'}
+                </button>
+              </form>
+            )}
           </div>
-
         </div>
       </div>
     </section>

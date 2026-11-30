@@ -1,41 +1,43 @@
+import Image from 'next/image';
+import { photos } from '@/lib/photos';
+
+const photo = photos.logHomeWindingStair;
+
 export default function About() {
   return (
-    <section id="about" className="py-32 bg-linen border-b border-charcoal/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
-          <div className="w-full lg:w-1/2">
-            <div className="relative aspect-[3/4] overflow-hidden">
-              <img 
-                src="https://picsum.photos/seed/carpenter-portrait/800/1000" 
-                alt="Nathan Dekker - Master Carpenter" 
-                className="object-cover w-full h-full grayscale hover:grayscale-0 transition-all duration-700"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 border border-charcoal/10 m-4 pointer-events-none"></div>
-            </div>
+    <section id="about" className="bg-white py-20 md:py-28">
+      <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:gap-16 lg:px-8">
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          sizes="(min-width: 1024px) 420px, 100vw"
+          className="aspect-[4/5] w-full rounded-[3px] object-cover lg:col-span-2"
+        />
+
+        <div className="lg:col-span-3">
+          <h2 className="text-4xl font-bold leading-tight text-ink md:text-5xl">About Nathan</h2>
+          <div className="mt-6 space-y-5 text-lg leading-relaxed text-muted">
+            <p>
+              I&apos;m a second-generation builder, and I started Dekker Homes and Renovations on a simple idea: when
+              you hire me, you get me. You won&apos;t be handed off to a project manager. I own the business, and
+              I&apos;m the one doing the carpentry.
+            </p>
+            <p>
+              I&apos;m on site every day. I use traditional building methods and care as much about the finish work as
+              the framing. Whether it&apos;s an addition in Owen Sound, a cottage renovation in Sauble Beach, or a
+              custom staircase in Wiarton, I build it like it&apos;s going into my own home.
+            </p>
+            <p>
+              No job is too big or too small. I&apos;ve done renovations worth several hundred thousand dollars, and
+              I&apos;m just as glad to take on a small repair. Either way, you can expect clear communication, a clean
+              job site, and someone who listens.
+            </p>
+            <p>My name is on the business, and I take that seriously.</p>
           </div>
-          <div className="w-full lg:w-1/2">
-            <h2 className="text-sm font-sans tracking-[0.2em] uppercase text-bronze mb-4">The Craftsman</h2>
-            <h3 className="text-4xl md:text-5xl font-serif font-light text-charcoal mb-8">Nathan Dekker</h3>
-            <div className="space-y-6 text-stone font-light leading-relaxed text-lg">
-              <p>
-                As a second-generation builder, I founded Dekker Homes and Renovations Inc. on a simple principle: <strong>personal accountability.</strong> When you hire us, you aren't handed off to a project manager. I am the owner, and I am your primary carpenter.
-              </p>
-              <p>
-                I'm on-site every day with my toolbelt on, marrying traditional, time-tested building methods with refined, high-end finishes. Whether framing a major addition in Owen Sound, renovating a cottage in Sauble Beach, or installing a bespoke staircase in Wiarton, I treat every cut and joint as if it were going into my own home.
-              </p>
-              <p>
-                I take immense pride in clear communication, clean job sites, and a friendly, collaborative approach. My name is on the business, but more importantly, my heart is in the work.
-              </p>
-            </div>
-            
-            <div className="mt-12 pt-8 border-t border-charcoal/10 flex items-center gap-6">
-              <div>
-                <p className="font-serif text-3xl italic text-charcoal mb-1">Nathan Dekker</p>
-                <p className="text-xs font-sans tracking-[0.1em] uppercase text-stone">Owner & Master Carpenter</p>
-              </div>
-            </div>
-          </div>
+          <p className="mt-8 font-serif text-2xl italic text-ink">Nathan Dekker</p>
+          <p className="text-muted">Owner &amp; Master Carpenter</p>
         </div>
       </div>
     </section>

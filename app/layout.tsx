@@ -1,19 +1,26 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Roboto_Condensed, Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+// Display: matches the logo lettering
+const robotoCondensed = Roboto_Condensed({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-roboto-condensed",
   display: "swap",
 });
 
-const inter = Inter({
+// Body copy
+const sourceSans = Source_Sans_3({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-inter",
+  variable: "--font-source-sans",
+  display: "swap",
+});
+
+// Quotes and signature
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-source-serif",
   display: "swap",
 });
 
@@ -29,10 +36,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
-      <body>
-        {children}
-      </body>
+    <html lang="en" className={`${robotoCondensed.variable} ${sourceSans.variable} ${sourceSerif.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

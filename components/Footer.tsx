@@ -1,48 +1,52 @@
+import { navLinks, site } from '@/lib/site';
+
 export default function Footer() {
   return (
-    <footer className="bg-charcoal border-t border-linen/10 text-stone py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-16">
-          
-          {/* Brand */}
-          <div className="md:col-span-2">
-            <a href="#home" className="font-serif text-2xl tracking-widest uppercase text-linen mb-6 block">
-              Dekker
-              <span className="block font-sans text-[0.6rem] tracking-[0.3em] text-stone mt-2">Homes & Renovations Inc</span>
+    <footer className="bg-dekker-950 text-muted-dark">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-20 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+          <div className="md:col-span-6">
+            <a href="#home" className="inline-block" aria-label={`${site.name}, back to top`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/svg/dekker-primary-reverse.svg"
+                alt={site.name}
+                width={300}
+                height={170}
+                className="h-28 w-auto md:h-32"
+              />
             </a>
-            <p className="text-sm font-light leading-relaxed max-w-sm">
-              Generations of craftsmanship in Grey & Bruce Counties. Providing high-end custom carpentry and renovations in Wiarton, Owen Sound, Sauble Beach, and surrounding areas.
+            <p className="mt-8 max-w-sm leading-relaxed">
+              Carpentry and renovations in Wiarton, Owen Sound, Sauble Beach and across Grey and Bruce Counties.
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-linen font-sans text-xs uppercase tracking-[0.2em] mb-8">Navigation</h4>
-            <ul className="space-y-4 text-sm font-light">
-              <li><a href="#home" className="hover:text-bronze transition-colors">Home</a></li>
-              <li><a href="#services" className="hover:text-bronze transition-colors">Services</a></li>
-              <li><a href="#portfolio" className="hover:text-bronze transition-colors">Portfolio</a></li>
-              <li><a href="#contact" className="hover:text-bronze transition-colors">Contact</a></li>
+          <div className="md:col-span-3">
+            <h4 className="font-display text-lg font-semibold text-white">Navigation</h4>
+            <ul className="mt-6 space-y-3">
+              {[{ name: 'Home', href: '#home' }, ...navLinks].map((l) => (
+                <li key={l.name}>
+                  <a href={l.href} className="transition-colors hover:text-white">
+                    {l.name}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Service Areas */}
-          <div>
-            <h4 className="text-linen font-sans text-xs uppercase tracking-[0.2em] mb-8">Service Area</h4>
-            <ul className="space-y-4 text-sm font-light">
-              <li>Wiarton</li>
-              <li>Owen Sound</li>
-              <li>Sauble Beach</li>
-              <li>Grey County</li>
-              <li>Bruce County</li>
+          <div className="md:col-span-3">
+            <h4 className="font-display text-lg font-semibold text-white">Service area</h4>
+            <ul className="mt-6 space-y-3">
+              {site.serviceAreas.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
             </ul>
           </div>
-
         </div>
 
-        <div className="border-t border-linen/10 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center text-xs font-light tracking-wide">
+        <div className="mt-16 flex flex-col justify-between gap-4 border-t border-white/10 pt-8 text-sm md:flex-row">
           <p>&copy; {new Date().getFullYear()} Dekker Homes and Renovations Inc. All rights reserved.</p>
-          <p className="mt-4 md:mt-0">Fully Licensed & Insured</p>
+          <p>Fully licensed &amp; insured</p>
         </div>
       </div>
     </footer>
