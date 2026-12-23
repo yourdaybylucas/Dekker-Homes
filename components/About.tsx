@@ -20,17 +20,18 @@ export default function About() {
           <h2 className="text-[2rem] font-bold leading-tight text-ink sm:text-4xl md:text-5xl">About Nathan</h2>
           <div className="mt-5 space-y-4 text-[1.05rem] leading-relaxed text-muted sm:mt-6 sm:space-y-5 sm:text-lg">
             <p>
-              I&apos;m a second-generation carpenter. When you hire Dekker Homes, you get me: I own the business and I
-              do the carpentry myself. You won&apos;t be handed off to a project manager.
+              I learned carpentry working alongside my dad, and I&apos;m grateful to still be doing it today. Dekker Homes
+              is a hands-on shop. I run the business and do the work myself, so the person who quotes your project is the
+              one who builds it.
             </p>
             <p>
-              I use traditional methods and care as much about the finish work as the framing. Whether it&apos;s an
-              addition in Owen Sound, a cottage renovation in Sauble Beach or a staircase in Wiarton, I build it like
-              it&apos;s going into my own home.
+              I stick to traditional methods and don&apos;t cut corners, from rough framing to finish work. Whether
+              it&apos;s an addition in Owen Sound, a cottage reno in Sauble Beach, or a staircase in Wiarton, I treat
+              every home with respect.
             </p>
             <p>
-              No job is too big or too small. I&apos;ve done renovations worth several hundred thousand dollars, and
-              I&apos;m just as glad to take on a small repair. My name is on the business, and I take that seriously.
+              Some jobs are full renovations, and others are small repairs. Either way, my name is on the work, and I
+              stand behind it.
             </p>
           </div>
           <p className="mt-6 font-serif text-2xl italic text-ink sm:mt-8">Nathan Dekker</p>
