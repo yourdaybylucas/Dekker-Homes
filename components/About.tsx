@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { photos } from '@/lib/photos';
 
-const photo = photos.logHomeWindingStair;
+const photo = photos.carpenterOnSite;
 
 export default function About() {
   return (
@@ -13,7 +13,7 @@ export default function About() {
           width={photo.width}
           height={photo.height}
           sizes="(min-width: 1024px) 420px, 100vw"
-          className="aspect-[3/2] w-full rounded-[3px] object-cover object-[50%_60%] lg:col-span-2 lg:aspect-[4/5]"
+          className="aspect-[3/2] w-full rounded-[3px] object-cover object-[50%_42%] lg:col-span-2 lg:aspect-[4/5]"
         />
 
         <div className="lg:col-span-3">

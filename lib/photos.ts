@@ -14,6 +14,9 @@ const p = (file: string, width: number, height: number, alt: string, note: strin
 });
 
 export const photos = {
+  // People
+  carpenterOnSite: p('carpenter-on-site', 1500, 2000, 'Carpenter in a work jacket, gloves and tool belt, smiling on a snowy job site', 'Sent by Lucas, December 2026. Used: About.'),
+
   // Exteriors and additions
   balconyBefore: p('balcony-before', 2000, 1500, 'Two-storey house with the old dark balcony, before the rebuild', '9258. Same house as balconyAfter. Used: Portfolio before/after.'),
   balconyAfter: p('balcony-after', 2000, 1500, 'The same house with a new timber balcony on heavy timber brackets', '0049. Used: Portfolio before/after.'),
@@ -47,8 +50,8 @@ export const photos = {
 
   // Stairs
   hardwoodStaircase: p('hardwood-staircase', 2000, 1500, 'Hardwood staircase with a matching handrail and square balusters', '3228. Used: Portfolio.'),
-  logHomeWindingStair: p('log-home-winding-stair', 1500, 2000, 'Winding timber staircase with black balusters inside a log home', '4749. Used: About.'),
-  logHomeStaircase: p('log-home-staircase', 2000, 1500, 'Open timber staircase in a log home, seen from the kitchen', '4746. Same stair as logHomeWindingStair. Unused to avoid repeating it.'),
+  logHomeWindingStair: p('log-home-winding-stair', 1500, 2000, 'Winding timber staircase with black balusters inside a log home', '4749. Unused: was in About until December 2026.'),
+  logHomeStaircase: p('log-home-staircase', 2000, 1500, 'Open timber staircase in a log home, seen from the kitchen', '4746. Same stair as logHomeWindingStair. Unused.'),
   logHomeStaircaseDoor: p('log-home-staircase-door', 2000, 1500, 'The same log home staircase beside the back door', '4747. Unused: same stair again.'),
 
   // Tile work in progress
