@@ -21,9 +21,10 @@ export default function Testimonials() {
   return (
     <section className="bg-dekker-950 py-14 text-white md:py-28">
       <div className={`mx-auto px-4 sm:px-6 lg:px-8 ${single ? 'max-w-4xl' : 'max-w-7xl'}`}>
-        <SectionHeading title="What clients say" tone="dark" />
+        {/* One quote speaks for itself, so its heading is for screen readers only. */}
+        {single ? <h2 className="sr-only">What clients say</h2> : <SectionHeading title="What clients say" tone="dark" />}
 
-        <div className={single ? 'mt-6 sm:mt-10' : 'mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-3'}>
+        <div className={single ? '' : 'mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-3'}>
           {testimonials.map((t) => (
             <figure key={t.author + t.location} className={single ? '' : 'border-t border-white/15 pt-6'}>
               <blockquote

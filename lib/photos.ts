@@ -16,6 +16,7 @@ const p = (file: string, width: number, height: number, alt: string, note: strin
 export const photos = {
   // People
   carpenterOnSite: p('carpenter-on-site', 1500, 2000, 'Nathan Dekker in a work jacket, gloves and tool belt, smiling on a snowy job site', 'Nathan. Sent by Lucas, December 2026. Used: About.'),
+  nathanFooter: p('nathan-footer-sky', 1674, 1005, 'Nathan Dekker on a ladder, smiling as he hammers at the corner of a building', 'Nathan. Sent by Lucas, December 2026. Cropped from a tall photo, brightened a little. Its overcast sky is evened out to the `lake` colour, so it only works on bg-lake. Used: Footer.'),
 
   // Exteriors and additions
   balconyBefore: p('balcony-before', 2000, 1500, 'Two-storey house with the old dark balcony, before the rebuild', '9258. Same house as balconyAfter. Used: Portfolio before/after.'),
